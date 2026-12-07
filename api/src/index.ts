@@ -3,13 +3,16 @@ import cors from "cors";
 import bcrypt from "bcrypt"
 import {signToken , requireAuth,requireRole, type AuthUser} from "./auth.js";
 import {eventSchema } from "./validation.js";
-
+import { prisma } from "./db.js";
 
 
 const app = express();
-app.use(cors());
+app.use(cors({ origin: "http://localhost:3000",
+   methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  credentials: true
+ }));
 app.use(express.json());
-import { prisma } from "./db.js";
+
 
 app.get("/health", (_req, res) => {
   res.json({ status: "ok" });
